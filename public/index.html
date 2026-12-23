@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOC Log Triage Dashboard — Lab (synthetic data)</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>SOC Log Triage</h1>
+    <p class="sub">Lab project · synthetic logs only · 9 MITRE ATT&amp;CK-mapped detection rules</p>
+  </div>
+  <span class="badge">SYNTHETIC DATA</span>
+</header>
+
+<section id="metrics" class="metrics" aria-label="Metrics"></section>
+
+<section class="filters">
+  <label>Severity
+    <select id="f-severity"><option value="">All</option><option>critical</option><option>high</option><option>medium</option><option>low</option></select>
+  </label>
+  <label>Status
+    <select id="f-status"><option value="">All</option><option>new</option><option>investigating</option><option>escalated</option><option>closed-benign</option><option>closed-confirmed</option></select>
+  </label>
+  <label>Rule <select id="f-rule"><option value="">All rules</option></select></label>
+  <span id="queue-count" class="muted"></span>
+</section>
+
+<main>
+  <section class="queue" aria-label="Alert queue">
+    <h2>Alert queue <span class="muted">(severity first)</span></h2>
+    <div id="alerts"></div>
+  </section>
+  <aside class="detail" aria-label="Alert detail">
+    <h2>Alert detail</h2>
+    <div id="detail"><p class="muted">Select an alert to see its evidence timeline and triage it.</p></div>
+  </aside>
+</main>
+<footer>Built by Ayomide Titus Alonge, Ibadan, Nigeria · Lab project — not client SOC experience · No real logs, users or IPs of any real organisation</footer>
+<script src="/app.js"></script>
+</body>
+</html>
